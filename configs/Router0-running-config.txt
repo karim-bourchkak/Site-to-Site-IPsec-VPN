@@ -1,0 +1,44 @@
+! =============================================================
+! Router0 — Standort A (192.168.1.0/24)
+! Site-to-Site IPsec VPN — relevanter Konfigurationsauszug
+! =============================================================
+
+hostname Router0
+
+! --- Schnittstellen -------------------------------------------
+interface FastEthernet0/0
+ description LAN Standort A
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+!
+interface FastEthernet0/1
+ description WAN
+ ip address 200.100.50.1 255.255.255.0
+ crypto map MY_MAP
+ no shutdown
+
+! --- Routing ---------------------------------------------------
+ip route 192.168.10.0 255.255.255.0 200.100.50.2
+
+! --- IKE Phase 1 -----------------------------------------------
+crypto isakmp policy 10
+ encryption aes
+ authentication pre-share
+ group 2
+ lifetime 86400
+!
+! Hinweis: Der PSK ist ein Labor-Schlüssel und muss auf beiden
+! Routern identisch sein.
+crypto isakmp key <PRE_SHARED_KEY> address 200.100.50.2
+
+! --- IKE Phase 2 -----------------------------------------------
+crypto ipsec transform-set MY_TRANSFORM esp-aes esp-sha-hmac
+
+! --- Interessanter Verkehr -------------------------------------
+access-list 100 permit ip 192.168.1.0 0.0.0.255 192.168.10.0 0.0.0.255
+
+! --- Crypto Map ------------------------------------------------
+crypto map MY_MAP 10 ipsec-isakmp
+ set peer 200.100.50.2
+ set transform-set MY_TRANSFORM
+ match address 100
