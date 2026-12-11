@@ -343,6 +343,29 @@ ping 192.168.10.10
 
 *Abbildung 6: 10 von 10 Antworten, durchschnittlich 12 ms, TTL = 126*
 
+### Gegenrichtung (PC1 → PC0)
+
+Die Bidirektionalität wurde zusätzlich von Standort B aus geprüft:
+
+```
+! von PC1
+ping 192.168.1.10
+```
+
+![Ping Gegenrichtung, erster Lauf](images/ping-reverse-tunnelaufbau.png)
+
+*Abbildung 7: Erster Lauf — 3 von 4 Paketen gehen während des Tunnelaufbaus verloren*
+
+Beim ersten Paket startet der IKE-Aushandlungsprozess. Solange die IPsec-SA
+nicht vollständig aufgebaut ist, werden die Pakete verworfen. Das ist
+erwartetes Verhalten und kein Konfigurationsfehler.
+
+![Ping Gegenrichtung, zweiter Lauf](images/ping-reverse-success.png)
+
+*Abbildung 8: Zweiter Lauf bei aktiver SA — 4 von 4 Antworten, 10–13 ms, TTL = 126*
+
+Damit ist nachgewiesen, dass der Tunnel in **beide Richtungen** funktioniert.
+
 ### Testprotokoll
 
 | # | Testfall | Erwartetes Ergebnis | Ergebnis | Status |
@@ -352,7 +375,8 @@ ping 192.168.10.10
 | T3 | `show crypto ipsec sa` | `encaps > 0`, `decaps > 0` | 15 / 13 | ✅ bestanden |
 | T4 | `show crypto map` | Map an WAN-Schnittstelle | Fa0/1 (R0), Fa0/0 (R2) | ✅ bestanden |
 | T5 | Ping PC0 → PC1 **nach** Tunnelaufbau | 10/10 Antworten | 10/10, 12 ms | ✅ bestanden |
-| T6 | Ping PC1 → PC0 (Gegenrichtung) | 10/10 Antworten | *noch nicht dokumentiert* | ⏳ offen |
+| T6 | Ping PC1 → PC0, 1. Lauf (Tunnelaufbau) | Paketverlust während IKE | 1/4 Antworten, 10 ms, TTL 126 | ✅ bestanden |
+| T7 | Ping PC1 → PC0, 2. Lauf (SA aktiv) | 4/4 Antworten | 4/4, 10–13 ms, TTL 126 | ✅ bestanden |
 
 ### Nützliche Prüfkommandos
 
@@ -460,9 +484,11 @@ Crypto Map nachgewiesen.
   schneller als raten.
 - Die Wahl der Algorithmen ist eine **Sicherheitsentscheidung**, keine
   Nebensache.
+- Während des Tunnelaufbaus gehen die ersten Pakete verloren — das ist
+  erwartetes Verhalten und muss bei der Fehlersuche berücksichtigt werden.
 
-**Nächste Schritte:** Gegenrichtung testen (T6), Härtung anwenden,
-IKEv2-Variante aufbauen.
+**Nächste Schritte:** Härtung anwenden (aggressive-mode, DPD), IKEv2-Variante
+aufbauen.
 
 ---
 
@@ -480,6 +506,8 @@ IKEv2-Variante aufbauen.
 | `images/Router0_Crypto_Map_Configuration.png` | `show crypto map` Router0 |
 | `images/Router2_Crypto_Map_Configuration.png` | Konfiguration Router2 |
 | `images/ping-success.png` | Erfolgreicher Ping durch den Tunnel |
+| `images/ping-reverse-tunnelaufbau.png` | Gegenrichtung: Paketverlust beim Tunnelaufbau |
+| `images/ping-reverse-success.png` | Gegenrichtung: stabiler Ping bei aktiver SA |
 
 ---
 

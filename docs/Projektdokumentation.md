@@ -99,10 +99,12 @@ Kurzbeschreibung der Schritte:
 | T3 | `show crypto ipsec sa` | Pakete ver- und entschlüsselt | encaps 15 / decaps 13 | bestanden |
 | T4 | `show crypto map` | Bindung an WAN-Schnittstelle | Fa0/1 (R0), Fa0/0 (R2) | bestanden |
 | T5 | Ping durch den Tunnel | 10/10 Antworten | 10/10, Ø 12 ms, TTL 126 | bestanden |
-| T6 | Ping in Gegenrichtung | 10/10 Antworten | noch nicht dokumentiert | offen |
+| T6 | Ping PC1 → PC0, 1. Lauf (Tunnelaufbau) | Paketverlust während IKE | 1/4, 10 ms, TTL 126 | bestanden |
+| T7 | Ping PC1 → PC0, 2. Lauf (SA aktiv) | 4/4 Antworten | 4/4, 10–13 ms, TTL 126 | bestanden |
 
-**Bewertung:** Die Kernfunktion ist nachgewiesen. T6 ist nachzuholen, um die
-Bidirektionalität ausdrücklich zu belegen.
+**Bewertung:** Die Kernfunktion ist in **beide Richtungen** nachgewiesen.
+Der Paketverlust im ersten Lauf (T6) ist auf den IKE-Tunnelaufbau
+zurückzuführen und im zweiten Lauf (T7) nicht mehr vorhanden.
 
 ## 9. Fehlersuche
 
@@ -160,8 +162,8 @@ einen automatisch aufgebauten IPsec-Tunnel.
 - Dokumentation von Testergebnissen statt reiner Behauptungen
 - Ehrliche Benennung von Grenzen erhöht die Glaubwürdigkeit
 
-**Verbesserungspotenzial:** IKEv2, Zertifikate, DPD, Gegenrichtungstest,
-mehrere Standorte (Hub-and-Spoke).
+**Verbesserungspotenzial:** IKEv2, Zertifikate, DPD, mehrere Standorte
+(Hub-and-Spoke).
 
 ## 13. Quellen
 
