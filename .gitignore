@@ -1,0 +1,13 @@
+# Betriebssystem
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Packet Tracer / temporäre Dateien
+*.tmp
+*.bak
+*~
+
+# Editor
+.vscode/
+.idea/
