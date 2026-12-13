@@ -1,5 +1,7 @@
 # Site-to-Site IPsec VPN — Cisco Packet Tracer
 
+[![Doku-Check](https://github.com/karim-bourchkak/Site-to-Site-IPsec-VPN/actions/workflows/docs-check.yml/badge.svg)](https://github.com/karim-bourchkak/Site-to-Site-IPsec-VPN/actions/workflows/docs-check.yml)
+
 Zwei Standorte werden über ein simuliertes WAN mit einem verschlüsselten
 IPsec-Tunnel (IKEv1 / ESP) verbunden. Das Projekt zeigt Aufbau, Konfiguration,
 Verifikation und Fehlersuche eines klassischen Site-to-Site-VPN.
@@ -10,6 +12,7 @@ Verifikation und Fehlersuche eines klassischen Site-to-Site-VPN.
 | **Umgebung** | Cisco Packet Tracer |
 | **Themen** | IPsec, IKE, ESP, Crypto Maps, Static Routing |
 | **Bezug** | Fachinformatiker für Systemintegration |
+| **CI** | GitHub Actions: lokale Markdown-Links und Bilder |
 
 ---
 

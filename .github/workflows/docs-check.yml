@@ -1,0 +1,52 @@
+name: Doku-Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    name: Lokale Links und Bilder
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v5
+
+      - name: Markdown-Referenzen prüfen
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import re
+          import sys
+          import urllib.parse
+          from pathlib import Path
+
+          root = Path(".").resolve()
+          md_files = sorted(root.glob("README.md")) + sorted(root.glob("docs/**/*.md"))
+          missing = []
+          checked = 0
+          for md in md_files:
+              text = md.read_text(encoding="utf-8-sig", errors="replace")
+              refs = re.findall(r"!?\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)", text)
+              for ref in refs:
+                  ref = ref.strip("<>")
+                  if ref.startswith(("#", "http://", "https://", "mailto:", "tel:")):
+                      continue
+                  target = urllib.parse.unquote(ref.split("#", 1)[0].split("?", 1)[0])
+                  if not target:
+                      continue
+                  checked += 1
+                  if not (md.parent / target).resolve().exists():
+                      missing.append(f"{md.relative_to(root)} -> {target}")
+
+          print(f"Markdown-Dateien: {len(md_files)} | lokale Referenzen: {checked} | fehlend: {len(missing)}")
+          for item in missing:
+              print(f"  FEHLT: {item}")
+          sys.exit(1 if missing else 0)
+          PY
