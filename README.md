@@ -381,6 +381,21 @@ Damit ist nachgewiesen, dass der Tunnel in **beide Richtungen** funktioniert.
 | T6 | Ping PC1 → PC0, 1. Lauf (Tunnelaufbau) | Paketverlust während IKE | 1/4 Antworten, 10 ms, TTL 126 | ✅ bestanden |
 | T7 | Ping PC1 → PC0, 2. Lauf (SA aktiv) | 4/4 Antworten | 4/4, 10–13 ms, TTL 126 | ✅ bestanden |
 
+### Realer Nachlauf am 16.12.2026
+
+Das Original-`.pkt` wurde ohne Konfigurationsänderung erneut geöffnet. Der
+erste Ping lief noch während des Tunnelaufbaus (1/4 Antworten); danach war der
+Tunnel stabil:
+
+| # | Testfall | Ergebnis | Nachweis |
+|---|---|---|---|
+| T8 | Ping PC0 → PC1 während Tunnelaufbau | 1/4 Antworten, TTL 126, 15 ms | [Screenshot](images/verify-2026-12-16-ping-pc0-tunnel-setup.png) |
+| T9 | Ping PC0 → PC1, SA aktiv | 4/4 Antworten, 0 % Loss, TTL 126, 11–24 ms | [Screenshot](images/verify-2026-12-16-ping-pc0-to-pc1.png) |
+| T10 | Ping PC1 → PC0, SA aktiv | 4/4 Antworten, 0 % Loss, TTL 126, 10–14 ms | [Screenshot](images/verify-2026-12-16-ping-pc1-to-pc0.png) |
+| T11 | `show crypto isakmp sa` | `QM_IDLE`, `ACTIVE`, `200.100.50.1 ↔ 200.100.50.2` | [Screenshot](images/verify-2026-12-16-isakmp-sa.png) |
+| T12 | `show crypto ipsec sa` | `encaps: 10`, `decaps: 9`, `esp-aes esp-sha-hmac`, `ACTIVE` | [Screenshot](images/verify-2026-12-16-ipsec-sa.png) |
+| T13 | `show crypto map` | `MY_MAP` an `FastEthernet0/1`, Peer `200.100.50.2`, ACL 100, `MY_TRANSFORM` | [Screenshot](images/verify-2026-12-16-crypto-map.png) |
+
 ### Nützliche Prüfkommandos
 
 ```

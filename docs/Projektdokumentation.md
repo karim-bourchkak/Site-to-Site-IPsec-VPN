@@ -101,6 +101,17 @@ Kurzbeschreibung der Schritte:
 | T5 | Ping durch den Tunnel | 10/10 Antworten | 10/10, Ø 12 ms, TTL 126 | bestanden |
 | T6 | Ping PC1 → PC0, 1. Lauf (Tunnelaufbau) | Paketverlust während IKE | 1/4, 10 ms, TTL 126 | bestanden |
 | T7 | Ping PC1 → PC0, 2. Lauf (SA aktiv) | 4/4 Antworten | 4/4, 10–13 ms, TTL 126 | bestanden |
+| T8 | Nachlauf: Ping PC0 → PC1 während IKE | erster Ping noch mit Verlust | 1/4, TTL 126 | bestanden |
+| T9 | Nachlauf: Ping PC0 → PC1, SA aktiv | 4/4 Antworten | 4/4, 0 % Loss, TTL 126 | bestanden |
+| T10 | Nachlauf: Ping PC1 → PC0, SA aktiv | 4/4 Antworten | 4/4, 0 % Loss, TTL 126 | bestanden |
+| T11 | Nachlauf: `show crypto isakmp sa` | `QM_IDLE` / `ACTIVE` | Peer 200.100.50.1 ↔ 200.100.50.2 | bestanden |
+| T12 | Nachlauf: `show crypto ipsec sa` | Zähler > 0 | encaps 10 / decaps 9, esp-aes esp-sha-hmac | bestanden |
+| T13 | Nachlauf: `show crypto map` | Map am WAN-Port | `MY_MAP` an Fa0/1, ACL 100, `MY_TRANSFORM` | bestanden |
+
+**Nachlauf 16.12.2026:** Das Original-`.pkt` wurde ohne Konfigurationsänderung
+erneut gestartet. Die sechs Screenshots `verify-2026-12-16-*.png` im Ordner
+`images/` dokumentieren den Tunnelaufbau, beide Ping-Richtungen, ISAKMP-SA,
+IPsec-SA und die Crypto-Map-Bindung.
 
 **Bewertung:** Die Kernfunktion ist in **beide Richtungen** nachgewiesen.
 Der Paketverlust im ersten Lauf (T6) ist auf den IKE-Tunnelaufbau
